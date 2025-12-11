@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>You Learn — Tutoring</title>
+  <meta name="description" content="One-on-one tutoring for Grade 8-12 and university. Simple pricing, exam-focused, WhatsApp support." />
+
+  <!-- Favicons (replace with your own in production) -->
+  <link rel="icon" href="data:;base64,iVBORw0KGgo=">
+
+  <style>
+    /* ====== Variables & Reset ====== */
+    :root{
+      --bg: #ffffff;
+      --card: #ffffff;
+      --muted: #666666;
+      --primary: #7c4dff;
+      --accent: #4a90e2;
+      --text: #0f1724;
+      --dark-bg: #0f1419;
+      --dark-card: #111318;
+      --glass: rgba(255,255,255,0.6);
+    }
+
+    [data-theme="dark"]{
+      --bg: var(--dark-bg);
+      --card: var(--dark-card);
+      --muted: #b3b6bb;
+      --text: #eef2f5;
+      --glass: rgba(255,255,255,0.03);
+    }
+
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Ubuntu,Cantarell,"Noto Sans",sans-serif;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased}
+
+    /* ======= LAYOUT ======= */
+    .container{max-width:1200px;margin:0 auto;padding:1.25rem}
+
+    /* ====== NAVBAR ====== */
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem 0}
+    .brand{display:flex;align-items:center;gap:.75rem;font-weight:700}
+    .brand .logo{width:42px;height:42px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(135deg,var(--primary),#9c4dff);color:white;font-size:1.1rem}
+
+    .nav-links{display:flex;gap:.75rem;align-items:center}
+    .nav-links a{color:var(--text);text-decoration:none;padding:.5rem .75rem;border-radius:10px;font-weight:600}
+    .nav-links a.active{background:var(--glass)}
+
+    .nav-actions{display:flex;gap:.5rem;align-items:center}
+    .btn{padding:.6rem 1rem;border-radius:999px;border:0;cursor:pointer;font-weight:700}
+    .btn-primary{background:var(--primary);color:white;box-shadow:0 6px 18px rgba(124,77,255,0.18)}
+    .btn-ghost{background:transparent;border:1px solid rgba(0,0,0,0.06);color:var(--text)}
+
+    /* ======= HERO ======= */
+    .hero{min-height:60vh;display:grid;place-items:center;padding:3rem 0;position:relative;overflow:hidden}
+    .hero-grid{display:grid;grid-template-columns:1fr 420px;gap:2rem;align-items:center}
+
+    .hero-card{padding:2.25rem;border-radius:20px;background:linear-gradient(180deg,rgba(255,255,255,0.7),rgba(255,255,255,0.5));box-shadow:0 10px 30px rgba(20,20,40,0.06)}
+    [data-theme="dark"] .hero-card{background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));box-shadow:0 8px 30px rgba(2,6,23,0.6)}
+
+    .eyebrow{display:inline-block;background:var(--card);padding:.4rem .75rem;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,0.06);font-weight:700;margin-bottom:1rem}
+    h1{font-size:2.25rem;line-height:1.02;margin-bottom:.6rem}
+    .gradient-text{background:linear-gradient(135deg,var(--primary),#9c4dff);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+    p.lead{color:var(--muted);margin-bottom:1.25rem}
+
+    .cta-row{display:flex;gap:.75rem;flex-wrap:wrap}
+    .card-right{background:linear-gradient(135deg,#f0e8ff,#e8e5f5);padding:1.25rem;border-radius:16px}
+
+    /* ====== SUBJECTS ====== */
+    .subjects-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+    .subject-card{background:var(--card);padding:1rem;border-radius:14px;box-shadow:0 8px 28px rgba(7,12,22,0.04);display:flex;gap:1rem;align-items:center}
+    .subject-icon{width:56px;height:56px;border-radius:12px;display:grid;place-items:center;color:white;font-size:1.35rem}
+
+    /* ======= PRICING ======= */
+    .pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1rem}
+    .pricing-card{background:var(--card);padding:1.25rem;border-radius:14px;box-shadow:0 8px 28px rgba(7,12,22,0.04)}
+    .price{font-size:1.75rem;color:var(--primary);font-weight:800}
+
+    /* ======= BENEFITS ======= */
+    .benefits-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+    .benefit-card{background:var(--card);padding:1.25rem;border-radius:12px}
+
+    /* ======= FOOTER ======= */
+    footer{padding:2rem 0;margin-top:2rem;background:linear-gradient(180deg,transparent,rgba(0,0,0,0.02));}
+    .footer-grid{display:flex;gap:2rem;flex-wrap:wrap;justify-content:space-between;align-items:flex-start}
+
+    /* ======= MODAL ======= */
+    .modal-backdrop{position:fixed;inset:0;background:rgba(2,6,23,0.55);display:none;align-items:center;justify-content:center;padding:1.25rem;z-index:999}
+    .modal{background:var(--card);padding:1.25rem;border-radius:12px;width:100%;max-width:520px;box-shadow:0 20px 60px rgba(7,12,22,0.5)}
+    .modal h3{margin-bottom:.5rem}
+    .form-row{display:flex;gap:.5rem}
+    input,select,textarea{width:100%;padding:.6rem;border-radius:8px;border:1px solid rgba(0,0,0,0.08)}
+
+    /* ======= RESPONSIVE ======= */
+    @media (max-width:1024px){
+      .hero-grid{grid-template-columns:1fr}
+      .subjects-grid{grid-template-columns:repeat(2,1fr)}
+      .pricing-grid{grid-template-columns:repeat(2,1fr)}
+      .benefits-grid{grid-template-columns:repeat(2,1fr)}
+    }
+
+    @media (max-width:640px){
+      .nav-links{display:none}
+      .hero{padding:2rem 0}
+      .subjects-grid{grid-template-columns:1fr}
+      .pricing-grid{grid-template-columns:1fr}
+      .benefits-grid{grid-template-columns:1fr}
+    }
+
+    /* ======= SMALL UI HELPERS ====== */
+    .muted{color:var(--muted)}
+    .pill{display:inline-block;padding:.35rem .6rem;border-radius:999px;background:var(--glass);font-weight:700}
+
+    /* ======= ANIMATIONS ====== */
+    .fade-up{opacity:0;transform:translateY(18px);transition:all .6s cubic-bezier(.2,.9,.2,1)}
+    .in-view{opacity:1;transform:none}
+
+    /* ======= UTILITY: HIDDEN ON MOBILE ===== */
+    .nav-toggle{display:none}
+    @media(max-width:640px){.nav-toggle{display:inline-flex}}
+  </style>
+</head>
+<body data-theme="light">
+
+  <div class="container">
+    <!-- NAVBAR -->
+    <nav class="nav" aria-label="Main navigation">
+      <div class="brand">
+        <div class="logo">M</div>
+        <div>
+          <div style="font-size:.95rem">Learning that Suits You</div>
+          <div style="font-size:.75rem;color:var(--muted);">Expert tutoring</div>
+        </div>
+      </div>
+
+      <div class="nav-links" id="navLinks">
+        <a href="#home" data-route class="active">Home</a>
+        <a href="#subjects" data-route>Subjects</a>
+        <a href="#pricing" data-route>Pricing</a>
+        <a href="#contact" data-route>Contact</a>
+      </div>
+
+      <div class="nav-actions">
+        <button class="btn btn-ghost" id="themeToggle" title="Toggle dark mode">🌓</button>
+        <button class="btn btn-primary" id="openBookingBtn">Book a Session</button>
+        <button class="nav-toggle btn btn-ghost" id="mobileMenuBtn">☰</button>
+      </div>
+    </nav>
+
+    <!-- HERO -->
+    <header class="hero" id="home">
+      <div class="hero-grid">
+        <div class="hero-card fade-up">
+          <span class="eyebrow">Progress-Focused Tutoring</span>
+          <h1>Learn math with <span class="gradient-text">clarity</span> and confidence</h1>
+          <p class="lead">One-on-one online tutoring for Grade 8 - 12. Studying strategies, past papers, and progress tracking.</p>
+
+          <div class="cta-row">
+            <button class="btn btn-primary" id="heroBook">Get Started</button>
+            <button class="btn btn-ghost" onclick="scrollToSection('pricing')">See Pricing</button>
+          </div>
+
+          <div style="margin-top:1rem;display:flex;gap:.75rem;flex-wrap:wrap">
+            <div class="pill">Live 1-on-1</div>
+            <div class="pill">WhatsApp Support</div>
+            <div class="pill">Study Materials</div>
+          </div>
+        </div>
+
+        <aside class="card-right fade-up" aria-hidden="false">
+          <div style="font-weight:800;margin-bottom:.5rem">Quick Overview</div>
+          <div class="muted" style="font-size:.95rem;margin-bottom:1rem">Simple pricing and flexible scheduling — choose the plan that suits you.</div>
+
+          <div style="display:grid;gap:.5rem">
+            <div style="display:flex;justify-content:space-between"><div>Single Session</div><div class="muted">R150</div></div>
+            <div style="display:flex;justify-content:space-between"><div>4-Session Pack</div><div class="muted">R500</div></div>
+            <div style="display:flex;justify-content:space-between"><div>8-Session Pack</div><div class="muted">R900</div></div>
+          </div>
+        </aside>
+      </div>
+    </header>
+
+    <!-- SUBJECTS -->
+    <section class="section" id="subjects">
+      <h2 class="section-title">Subjects We Cover</h2>
+      <p class="section-subtitle muted">Grade 8 to Grade 12</p>
+
+      <div class="subjects-grid" style="margin-top:1rem">
+        <div class="subject-card fade-up">
+          <div class="subject-icon" style="background:linear-gradient(135deg,#4A90E2,#357ABD)">🧮</div>
+          <div>
+            <div style="font-weight:800">Mathematics</div>
+            <div class="muted">Algebra, Calculus, Geometry and Exam Prep</div>
+          </div>
+        </div>
+
+        <div class="subject-card fade-up">
+          <div class="subject-icon" style="background:linear-gradient(135deg,#A855F7,#8B3FDD)">🧪</div>
+          <div>
+            <div style="font-weight:800">Physical Science</div>
+            <div class="muted">Mechanics, Electricity, Chemistry foundations</div>
+          </div>
+        </div>
+
+        <div class="subject-card fade-up">
+          <div class="subject-icon" style="background:linear-gradient(135deg,#F97316,#EA580C)">📚</div>
+          <div>
+            <div style="font-weight:800">English</div>
+            <div class="muted">Comprehension, Language & Exam technique</div>
+          </div>
+        </div>
+
+        <div class="subject-card fade-up">
+          <div class="subject-icon" style="background:linear-gradient(135deg,#10B981,#059669)">💼</div>
+          <div>
+            <div style="font-weight:800">Accounting</div>
+            <div class="muted">Fundamentals to advanced problem solving</div>
+          </div>
+        </div>
+
+        <div class="subject-card fade-up">
+          <div class="subject-icon" style="background:linear-gradient(135deg,#22C55E,#16A34A)">🌱</div>
+          <div>
+            <div style="font-weight:800">Life Sciences</div>
+            <div class="muted">Biology, practicals & theory</div>
+          </div>
+        </div>
+
+        <div class="subject-card fade-up">
+          <div class="subject-icon" style="background:linear-gradient(135deg,#6366F1,#4F46E5)">💼</div>
+          <div>
+            <div style="font-weight:800">Mathematical Literacy</div>
+            <div class="muted">Mlit concepts & exam preparation</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRICING -->
+    <section class="section" id="pricing">
+      <h2 class="section-title">Simple, Transparent Pricing</h2>
+      <p class="section-subtitle muted">Choose the package that works best for your learning journey</p>
+
+      <div class="pricing-grid">
+        <div class="pricing-card fade-up">
+          <div style="display:flex;align-items:center;justify-content:space-between">
+            <div style="font-weight:800">Single Session</div>
+            <div class="price">R150</div>
+          </div>
+          <p class="muted">Perfect for help with specific topics</p>
+          <ul style="margin-top:.6rem">
+            <li>1-hour session</li>
+            <li>Any subject</li>
+            <li>Flexible scheduling</li>
+            <li>Session notes included</li>
+          </ul>
+          <div style="margin-top:.6rem"><button class="btn btn-ghost" onclick="openBooking('Single Session')">Book Single</button></div>
+        </div>
+
+        <div class="pricing-card fade-up">
+          <div style="display:flex;align-items:center;justify-content:space-between">
+            <div style="font-weight:800">4-Session Package</div>
+            <div class="price">R500</div>
+          </div>
+          <p class="muted">Perfect for test/exam prep</p>
+          <ul style="margin-top:.6rem">
+            <li>4 one-hour sessions</li>
+            <li>Save R100 total</li>
+            <li>Priority booking</li>
+            <li>WhatsApp support</li>
+          </ul>
+          <div style="margin-top:.6rem"><button class="btn btn-primary" onclick="openBooking('4-Session Package')">Start Now</button></div>
+        </div>
+
+        <div class="pricing-card fade-up">
+          <div style="display:flex;align-items:center;justify-content:space-between">
+            <div style="font-weight:800">8-Session Package</div>
+            <div class="price">R900</div>
+          </div>
+          <p class="muted">Best for long-term learning</p>
+          <ul style="margin-top:.6rem">
+            <li>8 one-hour sessions</li>
+            <li>Save R300 total</li>
+            <li>Priority booking</li>
+            <li>24/7 WhatsApp support</li>
+            <li>Study materials included</li>
+          </ul>
+          <div style="margin-top:.6rem"><button class="btn btn-ghost" onclick="openBooking('8-Session Package')">Get Started</button></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BENEFITS / WHY -->
+    <section class="section">
+      <h2 class="section-title">Why Learn With Me?</h2>
+      <p class="section-subtitle muted">More than just tutoring — real support for real results</p>
+
+      <div class="benefits-grid">
+        <div class="benefit-card fade-up">
+          <div style="font-weight:800">Live 1-on-1 Sessions</div>
+          <div style="font-weight:800">Live Group Sessions</div>
+          <div class="muted">Interactive lessons via Google Meet, Microsoft teams or Zoom</div>
+        </div>
+        <div class="benefit-card fade-up">
+          <div style="font-weight:800">Flexible Scheduling</div>
+          <div class="muted">afternoon, or evening</div>
+        </div>
+        <div class="benefit-card fade-up">
+          <div style="font-weight:800">WhatsApp Support</div>
+          <div class="muted">Ask questions anytime between sessions</div>
+        </div>
+        <div class="benefit-card fade-up">
+          <div style="font-weight:800">Exam-Focused</div>
+          <div class="muted">Past papers & extra resources included</div>
+        </div>
+        <div class="benefit-card fade-up">
+          <div style="font-weight:800">Personalized Learning</div>
+          <div class="muted">Lessons tailored to your weaknesses</div>
+        </div>
+        <div class="benefit-card fade-up">
+          <div style="font-weight:800">Learn From the comfort of your Home</div>
+          <div class="muted">All you need is your phone or laptop</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT / CTA -->
+    <section class="section" id="contact">
+      <h2 class="section-title">Get in Touch</h2>
+      <p class="section-subtitle muted">Questions about pricing, subjects, or custom packages? Drop a message.</p>
+
+      <div style="display:flex;gap:1rem;flex-wrap:wrap">
+        <div style="flex:1;min-width:260px;background:var(--card);padding:1rem;border-radius:12px">
+          <div style="font-weight:800;margin-bottom:.5rem">Contact</div>
+          <div class="muted">Email: bgogwana00@gmail.com</div>
+          <div class="muted">WhatsApp: +27 64 927 1896</div>
+          <div class="muted">Call: +27 81 058 7763</div>
+        </div>
+
+        <div style="flex:1;min-width:260px;background:var(--card);padding:1rem;border-radius:12px">
+          <form id="contactForm">
+            <input placeholder="Your name" required style="margin-bottom:.5rem">
+            <input placeholder="Email or phone" required style="margin-bottom:.5rem">
+            <textarea placeholder="Message" rows="3" style="margin-bottom:.5rem"></textarea>
+            <div style="display:flex;gap:.5rem"><button class="btn btn-primary" type="submit">Send</button><button class="btn btn-ghost" type="button" onclick="openBooking()">Book a Session</button></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="footer-grid">
+        <div>
+          <div style="font-weight:800">Learning That Suits You</div>
+          <div class="muted">Expert tutoring · Grade 8 - 12 · University support</div>
+        </div>
+        <div style="display:flex;gap:1rem;align-items:center">
+          <div class="muted">© " + new Date().getFullYear() + " Learning That Suits You</div>
+          <div class="muted">·</div>
+          <a href="#contact" style="text-decoration:none;color:var(--text)">Contact</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- BOOKING MODAL -->
+  <div class="modal-backdrop" id="bookingModal" role="dialog" aria-modal="true">
+    <div class="modal" role="document">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.6rem">
+        <h3>Book a Session</h3>
+        <button class="btn btn-ghost" id="closeModal">✕</button>
+      </div>
+
+      <form id="bookingForm">
+        <label class="muted">Package (optional)</label>
+        <select id="packageSelect" style="margin-bottom:.6rem">
+          <option value="">Choose a package</option>
+          <option>Single Session — R150</option>
+          <option>4-Session Package — R500</option>
+          <option>8-Session Package — R900</option>
+        </select>
+
+        <div class="form-row" style="margin-bottom:.6rem">
+          <input id="fullName" placeholder="Full name" required>
+        </div>
+
+        <div class="form-row" style="margin-bottom:.6rem">
+          <input id="contactInfo" placeholder="Email or WhatsApp number" required>
+        </div>
+
+        <label class="muted">Preferred date & time</label>
+        <input id="dateTime" type="datetime-local" style="margin-bottom:.6rem">
+
+        <label class="muted">Notes</label>
+        <textarea id="notes" rows="3" placeholder="What would you like help with?" style="margin-bottom:.6rem"></textarea>
+
+        <div style="display:flex;gap:.5rem;justify-content:flex-end">
+          <button type="button" class="btn btn-ghost" id="cancelBooking">Cancel</button>
+          <button type="submit" class="btn btn-primary">Confirm Booking</button>
+        </div>
+      </form>
+
+      <div id="bookingSuccess" style="display:none;margin-top:.8rem">Thanks! Your booking request has been received. We'll contact you on WhatsApp or email to confirm.</div>
+    </div>
+  </div>
+
+  <script>
+    /* ================== SMALL UTILS ================== */
+    const qs = (s, el = document) => el.querySelector(s);
+    const qsa = (s, el = document) => Array.from(el.querySelectorAll(s));
+
+    // Mobile menu toggle
+    const mobileMenuBtn = qs('#mobileMenuBtn');
+    const navLinks = qs('#navLinks');
+    mobileMenuBtn?.addEventListener('click', () => {
+      navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+      navLinks.style.flexDirection = 'column';
+      navLinks.style.position = 'absolute';
+      navLinks.style.right = '1rem';
+      navLinks.style.top = '64px';
+      navLinks.style.background = 'var(--card)';
+      navLinks.style.padding = '1rem';
+      navLinks.style.borderRadius = '12px';
+    });
+
+    // Theme toggle
+    const themeToggle = qs('#themeToggle');
+    themeToggle?.addEventListener('click', () => {
+      const html = document.documentElement;
+      const current = document.body.getAttribute('data-theme') || 'light';
+      const next = current === 'light' ? 'dark' : 'light';
+      document.body.setAttribute('data-theme', next);
+      themeToggle.textContent = next === 'dark' ? '🌙' : '🌓';
+    });
+
+    // Smooth scroll helper
+    function scrollToSection(id){
+      const el = document.getElementById(id);
+      if(el) el.scrollIntoView({behavior:'smooth',block:'start'});
+    }
+
+    // Booking modal
+    const bookingModal = qs('#bookingModal');
+    const openBookingBtns = qsa('#openBookingBtn, #heroBook, #openBookingBtn, .pricing-card .btn, .nav-actions .btn-primary');
+    const openBooking = (preset = '') => {
+      bookingModal.style.display = 'flex';
+      if(preset) qs('#packageSelect').value = preset;
+    };
+    window.openBooking = openBooking; // expose for inline onclicks
+
+    qs('#openBookingBtn')?.addEventListener('click', () => openBooking());
+    qs('#heroBook')?.addEventListener('click', () => openBooking());
+
+    qs('#closeModal')?.addEventListener('click', () => bookingModal.style.display = 'none');
+    qs('#cancelBooking')?.addEventListener('click', () => bookingModal.style.display = 'none');
+
+    // Booking form submit (simple client-side flow)
+    qs('#bookingForm')?.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const data = {
+        package: qs('#packageSelect').value,
+        name: qs('#fullName').value,
+        contact: qs('#contactInfo').value,
+        datetime: qs('#dateTime').value,
+        notes: qs('#notes').value
+      };
+
+      // In production: send 'data' to your server or API here.
+      console.log('Booking request:', data);
+
+      qs('#bookingForm').style.display = 'none';
+      qs('#bookingSuccess').style.display = 'block';
+
+      // optional: create a downloadable .ics or open user's email — omitted for simplicity
+      setTimeout(()=>{
+        bookingModal.style.display = 'none';
+        qs('#bookingForm').reset();
+        qs('#bookingForm').style.display = '';
+        qs('#bookingSuccess').style.display = 'none';
+      },2200);
+    });
+
+    // Contact form handler (demo)
+    qs('#contactForm')?.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      alert('Thanks! Message sent. (demo)');
+      e.target.reset();
+    });
+
+    // Intersection observer for fade-in
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting) entry.target.classList.add('in-view');
+      });
+    },{threshold:0.12});
+    document.querySelectorAll('.fade-up').forEach(el=>io.observe(el));
+
+    // Simple client-side routing (hash-based) to simulate multi-page
+    function setActiveLink(){
+      const hash = location.hash || '#home';
+      qsa('[data-route]').forEach(a=>a.classList.toggle('active', a.getAttribute('href')===hash));
+    }
+    window.addEventListener('hashchange', setActiveLink);
+    setActiveLink();
+
+    // Accessibility: close modal with Escape
+    window.addEventListener('keydown', (e)=>{ if(e.key==='Escape'){ bookingModal.style.display='none' } });
+
+    // Host-ready note: console logs
+    console.log('Maths Made Simple — UI loaded');
+
+  </script>
+
+</body>
+</html>
